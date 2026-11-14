@@ -40,7 +40,7 @@ import pytest
 from decimal import Decimal
 
 @pytest.fixture
-def sample_user():
+def sample_user() -> dict[str, object]:
     """Provide sample user for testing."""
     return {
         "id": 1,
@@ -49,7 +49,7 @@ def sample_user():
     }
 
 @pytest.fixture
-def sample_amount():
+def sample_amount() -> Decimal:
     """Provide sample monetary amount."""
     return Decimal("100.00")
 ```
@@ -89,7 +89,7 @@ test = [
 ```python
 from unittest.mock import Mock, patch
 
-def test_function_with_mock():
+def test_function_with_mock() -> None:
     """Test function with mocked dependency."""
     # Create mock
     mock_service = Mock()
@@ -108,7 +108,10 @@ def test_function_with_mock():
 
 **Pattern:**
 ```python
-def test_function_with_mocker(mocker):
+from pytest_mock import MockerFixture
+
+
+def test_function_with_mocker(mocker: MockerFixture) -> None:
     """Test function using pytest-mock."""
     # Create mock
     mock_service = mocker.patch("module.service")
@@ -135,7 +138,7 @@ asyncio_mode = "auto"
 import pytest
 
 @pytest.mark.asyncio
-async def test_async_function():
+async def test_async_function() -> None:
     """Test async function."""
     result = await async_function_under_test()
     assert result == expected_value
@@ -149,7 +152,7 @@ async def test_async_function():
 **Pattern:**
 ```python
 @pytest.mark.timeout(5)  # 5 second timeout
-def test_with_timeout():
+def test_with_timeout() -> None:
     """Test with timeout."""
     result = function_under_test()
     assert result == expected_value

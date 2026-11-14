@@ -35,7 +35,7 @@ python_functions = ["test_*"]
         (value3, expected3),
     ],
 )
-def test_function(input_value, expected):
+def test_function(input_value: int, expected: int) -> None:
     """Test function with multiple scenarios."""
     result = function_under_test(input_value)
     assert result == expected
@@ -53,7 +53,11 @@ def test_function(input_value, expected):
     ],
     ids=["standard-user", "premium-small", "premium-large"],
 )
-def test_discount_calculation(user_type, amount, expected_discount):
+def test_discount_calculation(
+    user_type: str,
+    amount: Decimal,
+    expected_discount: Decimal,
+) -> None:
     """Test discount calculation for various scenarios."""
     result = calculate_discount(user_type, amount)
     assert result == expected_discount
@@ -80,7 +84,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 @given(st.integers())
-def test_function_with_any_integer(value):
+def test_function_with_any_integer(value: int) -> None:
     """Test function handles any integer correctly."""
     result = function_under_test(value)
     # Assert properties that must always hold
@@ -114,7 +118,7 @@ user_strategy = st.fixed_dictionaries({
 })
 
 @given(user_strategy)
-def test_user_validation(user):
+def test_user_validation(user: dict[str, object]) -> None:
     """Test user validation with generated data."""
     result = validate_user(user)
     assert result.is_valid or result.errors
