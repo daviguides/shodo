@@ -110,10 +110,8 @@ await().atMost(Duration.ofSeconds(5))
 ## Coverage — JaCoCo
 
 ```bash
-./mvnw verify   # jacoco:report bound to verify; no hard floor after prune (kinhin)
+./mvnw verify   # jacoco:report bound to verify; no hard floor
 ```
-
-Mutation testing with **PIT** on critical domain logic.
 
 ## Build Configuration Pattern
 

@@ -19,7 +19,7 @@ python_functions = ["test_*"]
 ```
 
 ### Coverage Measurement
-Measure coverage at GREEN: `pytest --cov=<pkg> --cov-branch --cov-report=term-missing` — no `--cov-fail-under` (kinhin owns coverage policy).
+Measure coverage at GREEN: `pytest --cov=<pkg> --cov-branch --cov-report=term-missing`. Coverage is informational, never a threshold: an owner's coverage policy (`owners.yaml`) is enforced by the runner, not by this skill.
 
 ## pytest Fixtures
 
@@ -183,46 +183,6 @@ settings.register_profile("dev", max_examples=100)
 settings.load_profile("dev")  # or "ci" in CI environment
 ```
 
-## Coverage Configuration
-
-### Coverage Settings
-**Requirement**: Configure coverage in `pyproject.toml`.
-
-**Mandatory:**
-```toml
-[tool.coverage.run]
-source = ["src"]
-branch = true
-omit = [
-    "*/tests/*",
-    "*/test_*.py",
-    "*/__pycache__/*",
-    "*/venv/*",
-]
-
-[tool.coverage.report]
-precision = 2
-show_missing = true
-skip_covered = false
-
-exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "raise AssertionError",
-    "raise NotImplementedError",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:",
-    "@abstractmethod",
-]
-```
-
-### Coverage Reports
-**Requirement**: Generate coverage reports.
-
-**Formats:**
-- Terminal: `--cov-report=term-missing`
-- HTML: `--cov-report=html`
-
 ## pytest Plugins
 
 ### Recommended Plugins
@@ -248,8 +208,6 @@ test = [
     "hypothesis>=6.90.0",
 ]
 ```
-
-Runner plugins (pytest-xdist, pytest-randomly, pytest-json-report, pytest-testmon): kinhin python-tdd-spec.
 
 ## Mocking and Patching
 

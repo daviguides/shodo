@@ -75,10 +75,6 @@ it('submits the order', async () => {
 - Run against a production build (`vite preview` / `rsbuild preview`)
 - Federated apps: one e2e per exposed module mounted in a real host
 
-## Mutation Testing — Stryker
-- **StrykerJS** with the Vitest runner, scoped to changed files
-  (kinhin runner contract)
-
 ## Coverage
 - **`@vitest/coverage-v8`** — native V8 coverage, no instrumentation
   pass
