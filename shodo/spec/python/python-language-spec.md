@@ -26,21 +26,6 @@ str | int              # NOT Union[str, int]
 str | None             # NOT Optional[str]
 ```
 
-### Function Signatures
-- When function has **more than one argument**, **break into multiple lines**
-- **Place comma after last argument** (trailing comma)
-
-**Pattern:**
-```python
-def function_name(
-    param1: Type1,
-    param2: Type2,
-    param3: Type3 = default_value,
-) -> ReturnType:
-    """Docstring here."""
-    ...
-```
-
 ## Dependency Management
 
 ### Package Manager
@@ -64,30 +49,7 @@ uv add --dev pytest black ruff mypy
 uv run python main.py
 ```
 
-## Imports and Modules
-
-### Import Organization
-- **Order imports** in three groups (with blank lines between):
-  1. **Standard library** (built-in)
-  2. **Third-party** (uv/pip installed)
-  3. **Local** (your project)
-
-**Pattern:**
-```python
-# Standard library
-import json
-import logging
-from datetime import datetime
-from pathlib import Path
-
-# Third-party
-import requests
-from pydantic import BaseModel
-
-# Local
-from core.config import settings
-from modules.user import UserService
-```
+## Modules and Paths
 
 ### Path Handling
 - Prefer **`pathlib.Path`** over `os.path`
@@ -100,6 +62,12 @@ from pathlib import Path
 config_file = Path("config") / "settings.yaml"
 if config_file.exists():
     content = config_file.read_text(encoding="utf-8")
+
+output_dir = Path("output") / "reports"
+output_dir.mkdir(parents=True, exist_ok=True)
+
+for file_path in Path("config").glob("*.yaml"):
+    process_config(file_path)
 ```
 
 ### Package Structure
@@ -121,6 +89,11 @@ if config_file.exists():
 # ✅ CORRECT
 message = f"User {user.name} has {len(items)} items"
 log_entry = f"Processing {batch_size} items at {datetime.now()}"
+error_msg = f"Invalid value: {value!r}"  # !r for repr
+
+# Complex expression: extract to a variable first
+discount_pct = discount * 100
+message = f"Discount: {discount_pct:.2f}%"
 ```
 
 ## Function Calls
@@ -144,51 +117,9 @@ result = calculate_discount(
 # ✅ SINGLE ARGUMENT - keyword when clearer
 user = get_user(user_id=123)  # Clearer with keyword
 data = serialize(obj)         # Obvious without keyword
-```
 
-## Documentation
-
-### Docstrings Mandatory
-- **Docstrings required** for:
-  - **Modules** (top of file)
-  - **Classes** (after `class`)
-  - **Public functions** (after `def`)
-- Must be **compact**, **in English**, **≤ 80 columns**
-- **Break lines when necessary**
-
-**Pattern:**
-```python
-"""User management module.
-
-This module provides functionality for user authentication,
-profile management, and user-related business logic.
-"""
-
-class UserService:
-    """Service for user-related operations.
-
-    Handles user creation, authentication, profile updates,
-    and user data validation.
-    """
-
-    def authenticate_user(
-        self,
-        email: str,
-        password: str,
-    ) -> User | None:
-        """Authenticate user with email and password.
-
-        Args:
-            email: User email address
-            password: Plain text password
-
-        Returns:
-            User object if authentication successful, None otherwise
-
-        Raises:
-            ValidationError: If email format is invalid
-        """
-        ...
+# ❌ WRONG - multiple args without keywords
+result = calculate_discount(current_user, purchase_total, "premium", True)
 ```
 
 ## Multi-line Strings

@@ -85,16 +85,6 @@ def calculate_user_discount(
 - Use keyword arguments
 - Trailing comma after last argument
 
-**Pattern:**
-```python
-result = calculate_discount(
-    user=current_user,
-    amount=purchase_total,
-    discount_type="premium",
-    apply_taxes=True,
-)
-```
-
 ### Collections
 - Use trailing commas in multi-line lists, dicts, sets
 - Easier to add/remove items
@@ -183,33 +173,47 @@ from utils.helpers import format_currency
 - Public functions and methods
 
 ### Format
-- English only
-- ≤ 80 columns width
-- Break lines as needed
-- Include Args, Returns, Raises sections when applicable
+- Compact, English only
+- ≤ 80 columns width; break lines as needed
+- Include `Args`, `Returns`, `Raises` sections when applicable;
+  `Attributes` for classes with public attributes
 
 **Pattern:**
 ```python
-def process_payment(
-    user: User,
-    amount: Decimal,
-    payment_method: str,
-) -> PaymentResult:
-    """Process payment for user purchase.
+"""User management module.
 
-    Args:
-        user: User making the purchase
-        amount: Payment amount in USD
-        payment_method: Payment method identifier
+This module provides functionality for user authentication,
+profile management, and user-related business logic.
+"""
 
-    Returns:
-        PaymentResult with transaction details
+class UserService:
+    """Service for user-related operations.
 
-    Raises:
-        ValidationError: If amount is invalid
-        PaymentError: If payment processing fails
+    Handles user creation, authentication, profile updates,
+    and user data validation.
+
+    Attributes:
+        max_login_attempts: Failed attempts allowed before lockout
     """
-    ...
+
+    def authenticate_user(
+        self,
+        email: str,
+        password: str,
+    ) -> User | None:
+        """Authenticate user with email and password.
+
+        Args:
+            email: User email address
+            password: Plain text password
+
+        Returns:
+            User object if authentication successful, None otherwise
+
+        Raises:
+            ValidationError: If email format is invalid
+        """
+        ...
 ```
 
 ## Consistency Enforcement

@@ -42,13 +42,14 @@ An argument may have been passed (e.g. `/shodo:load rust`):
    multiple languages).
 4. **Nothing detected → fallback: python.**
 
-## Python Files (7)
+## Python Files (9)
 
 ### Step 1: Read Python Specs
 ```
 Read: ~/.claude/shodo/spec/python/python-language-spec.md
 Read: ~/.claude/shodo/spec/python/python-style-spec.md
 Read: ~/.claude/shodo/spec/python/python-libraries-spec.md
+Read: ~/.claude/shodo/spec/python/python-testing-essentials-spec.md
 Read: ~/.claude/shodo/spec/python/python-testing-tools-spec.md
 ```
 
@@ -56,6 +57,7 @@ Read: ~/.claude/shodo/spec/python/python-testing-tools-spec.md
 ```
 Read: ~/.claude/shodo/context/examples/python-patterns.md
 Read: ~/.claude/shodo/context/examples/python-templates.md
+Read: ~/.claude/shodo/context/examples/python-domain-templates.md
 Read: ~/.claude/shodo/context/examples/python-anti-patterns.md
 ```
 
@@ -153,7 +155,7 @@ language: YOU VIOLATED THIS PRINCIPLE.**
 
 After reading all files, respond with the card below. Include ONE
 standards box PER loaded language, and fill the Files line with the
-actual languages and counts (e.g. `python (7) + rust (7) = 14 files`):
+actual languages and counts (e.g. `python (9) + rust (7) = 16 files`):
 
 ```
 ╭─────────────────────────────────────────────────────╮

@@ -29,5 +29,5 @@ format:
 
 `<package>` is the import package of the component (the directory
 under the component root or `src/`). Coverage is measured
-at GREEN with the command in python-testing-tools-spec; neither the
+at GREEN with the command in python-testing-essentials-spec; neither the
 recipe nor `addopts` carries `--cov-fail-under`.

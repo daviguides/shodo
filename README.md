@@ -81,6 +81,7 @@ shodo/
 │   │   ├── python-language-spec.md
 │   │   ├── python-style-spec.md
 │   │   ├── python-libraries-spec.md
+│   │   ├── python-testing-essentials-spec.md
 │   │   ├── python-testing-tools-spec.md
 │   │   └── python-cli-architecture-spec.md
 │   ├── rust/                # Rust standards
@@ -103,7 +104,7 @@ shodo/
 │       └── typescript-cli-architecture-spec.md
 ├── context/                 # Applied examples
 │   └── examples/
-│       ├── python-patterns.md / templates / anti-patterns
+│       ├── python-patterns.md / templates / domain-templates / anti-patterns
 │       ├── rust-patterns.md / templates / anti-patterns
 │       ├── java-patterns.md / templates / anti-patterns
 │       └── typescript-patterns.md / templates / anti-patterns

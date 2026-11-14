@@ -25,6 +25,7 @@ shodo/
 │   │   │   ├── python-language-spec.md
 │   │   │   ├── python-style-spec.md
 │   │   │   ├── python-libraries-spec.md
+│   │   │   ├── python-testing-essentials-spec.md
 │   │   │   ├── python-testing-tools-spec.md
 │   │   │   ├── python-cli-architecture-spec.md
 │   │   │   └── python-make-spec.md
@@ -54,6 +55,7 @@ shodo/
 │   │   └── examples/
 │   │       ├── python-patterns.md
 │   │       ├── python-templates.md
+│   │       ├── python-domain-templates.md
 │   │       ├── python-anti-patterns.md
 │   │       ├── rust-patterns.md
 │   │       ├── rust-templates.md
@@ -122,6 +124,15 @@ and `load-cli.md` keep their interactive behavior.
 | spec/make-contract-spec.md |  |  |  |  | ✓ |
 | spec/<lang>/<lang>-make-spec.md |  |  |  |  | ✓ |
 
+Python splits two files so the implementer pays only what it uses:
+`load-python` reads `python-testing-essentials-spec.md` (coverage,
+fixtures, plugins, mocking, async, timeouts) instead of
+`python-testing-tools-spec.md` (pytest project config, parametrization,
+Hypothesis strategies, best practices — kinhin's TDD examples already
+carry parametrization and properties), and leaves out
+`python-domain-templates.md` (ML, Web API). The interactive `load.md`
+reads all of them.
+
 Rationale: planning chooses libraries; implementing needs the full
 idiom; review judges style and known anti-patterns. `load-cli-<lang>`
 is conditional: the runner loads it only when faro detects the `cli`
@@ -141,9 +152,9 @@ Compiled size (chars, ~tokens at chars/3.6):
 |-------|------:|------:|
 | `load-planning-python` | 2,478 | ~0.7k |
 | `load-cli-python` | 6,779 | ~1.9k |
-| `load-python` | 41,798 | ~11.6k |
-| `load-review-python` | 11,520 | ~3.2k |
-| `load-make-python` | 3,590 | ~1.0k |
+| `load-python` | 30,461 | ~8.5k |
+| `load-review-python` | 11,788 | ~3.3k |
+| `load-make-python` | 3,595 | ~1.0k |
 | `load-planning-rust` | 3,302 | ~0.9k |
 | `load-cli-rust` | 6,782 | ~1.9k |
 | `load-rust` | 32,111 | ~8.9k |
@@ -159,14 +170,18 @@ Compiled size (chars, ~tokens at chars/3.6):
 | `load-typescript` | 38,558 | ~10.7k |
 | `load-review-typescript` | 11,052 | ~3.1k |
 | `load-make-typescript` | 3,568 | ~1.0k |
-| `load` (interactive, all 4 languages) | 155,618 | ~43.2k |
+| `load` (interactive, all 4 languages) | 149,924 | ~41.6k |
 
 Measured with `compile_plugin("shodo", prompt=<entry>, strict=True)`
 on the source bundle copied under a scratch HOME (release 1 trim for
 the runner: testing-tools no longer repeats kinhin runner config;
 release 2 trim: no coverage configuration mandate or threshold, no
 mutation testing — coverage is informational, an owner policy in
-`owners.yaml` is enforced by the runner).
+`owners.yaml` is enforced by the runner; release 3 trim: one owner per
+rule inside shodo — imports, signatures and docstrings in style-spec,
+kwargs, f-strings and pathlib in language-spec, patterns keep only what
+the specs and anti-patterns do not show — plus the Python testing and
+domain-template split above).
 
 Keep the entries in sync when a spec file is added to a language.
 
