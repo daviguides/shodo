@@ -173,19 +173,70 @@ check_claude_cli() {
 }
 
 setup_marketplace() {
-  if ! check_claude_cli; then
+  if ! command -v claude >/dev/null 2>&1; then
+    status_warn "Claude CLI not found, skipping marketplace"
     return 0
   fi
 
-  claude plugin marketplace add "$MARKETPLACE_URL" >/dev/null 2>&1 &
-  local pid=$!
-  spinner $pid "Setting up marketplace..."
-  wait $pid && status_ok "Marketplace configured" || status_info "Marketplace already configured"
+  local marketplace="${PLUGIN_IDENTIFIER#*@}"
+  local pid
 
-  claude plugin install "$PLUGIN_IDENTIFIER" >/dev/null 2>&1 &
+  # `marketplace add` is a no-op when the marketplace exists and leaves its
+  # clone at the old commit, so always refresh it afterwards.
+  claude plugin marketplace add "$MARKETPLACE_URL" >/dev/null 2>&1 || true
+  claude plugin marketplace update "$marketplace" >/dev/null 2>&1 &
   pid=$!
-  spinner $pid "Installing plugin..."
-  wait $pid && status_ok "Plugin installed: $PLUGIN_IDENTIFIER" || status_warn "Plugin install failed"
+  spinner $pid "Refreshing marketplace..."
+  if ! wait $pid; then
+    status_error "Marketplace refresh failed: $marketplace"
+    exit 1
+  fi
+  status_ok "Marketplace refreshed: $marketplace"
+
+  # `plugin install` is a no-op when the plugin is already installed; only
+  # `plugin update` moves the cache to the released version.
+  local action="install"
+  if claude plugin list 2>/dev/null | grep -qF "$PLUGIN_IDENTIFIER"; then
+    action="update"
+  fi
+  claude plugin "$action" "$PLUGIN_IDENTIFIER" >/dev/null 2>&1 &
+  pid=$!
+  spinner $pid "Running plugin $action..."
+  if ! wait $pid; then
+    status_error "Plugin $action failed: $PLUGIN_IDENTIFIER"
+    exit 1
+  fi
+
+  verify_plugin_cache
+}
+
+verify_plugin_cache() {
+  # The released source is the fresh clone in $TMP_DIR: the installed
+  # version and commit must match it, or the cache is stale.
+  local expected_version expected_sha report
+  expected_version=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['version'])" "$TMP_DIR/.claude-plugin/plugin.json")
+  expected_sha=$(git -C "$TMP_DIR" rev-parse HEAD)
+  if ! report=$(python3 - "$CLAUDE_DIR/plugins/installed_plugins.json" "$PLUGIN_IDENTIFIER" "$expected_version" "$expected_sha" <<'PY'
+import json, sys
+path, plugin_id, version, sha = sys.argv[1:5]
+entries = json.load(open(path)).get("plugins", {}).get(plugin_id, [])
+if not entries:
+    print(f"not installed: {plugin_id}")
+    sys.exit(1)
+entry = entries[0]
+problems = []
+if entry.get("version") != version:
+    problems.append(f"version {entry.get('version')} != {version}")
+if entry.get("gitCommitSha") and entry.get("gitCommitSha") != sha:
+    problems.append(f"sha {entry.get('gitCommitSha', '')[:7]} != {sha[:7]}")
+print("; ".join(problems) or f"{version} @ {sha[:7]}")
+sys.exit(1 if problems else 0)
+PY
+  ); then
+    status_error "Plugin cache is stale: $report"
+    exit 1
+  fi
+  status_ok "Plugin cache verified: $report"
 }
 
 box_title() {

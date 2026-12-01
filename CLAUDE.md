@@ -236,16 +236,20 @@ git push && git push origin vX.Y.Z
 Note: install.sh clones from the GitHub remote (not local source), so
 the push in step 2 must land before running it.
 
-### 4. Verify cache is not stale
+### 4. Verify the cache matches the release
 
-The plugin cache (`~/.claude/plugins/cache/daviguides/shodo/`) is
-unstable — even after a successful install, it can preserve stale
-state from previous versions. This is a known unresolved bug in the
-Claude Code plugin system.
-
-After install, always verify:
+install.sh refreshes the marketplace (`claude plugin marketplace update daviguides`),
+runs `claude plugin update` (`install` the first time), and exits non-zero unless
+`installed_plugins.json` records the released version and commit. Confirm independently:
 
 ```bash
+claude plugin list | grep -A1 "shodo@daviguides"    # Version: X.Y.Z
+python3 -c "import json,os; print(json.load(open(os.path.expanduser('~/.claude/plugins/installed_plugins.json')))['plugins']['shodo@daviguides'][0]['gitCommitSha'])"
+git rev-parse "vX.Y.Z^{commit}"                        # must match the sha above
+```
+
+Do NOT report done while version or commit differ.
+
 # Compare installed vs source timestamps
 diff <(ls -lR ~/.claude/shodo/skills/) <(ls -lR skills/)
 
